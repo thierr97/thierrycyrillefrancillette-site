@@ -1,0 +1,64 @@
+# ============================================================
+#  Binance Trading Robot - Main Configuration
+# ============================================================
+
+bot:
+  name: "ThierryBot-Pro"
+  version: "2.0.0"
+  mode: "paper"           # live | paper | backtest
+  use_testnet: true
+
+# --- Trading pairs ---
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - BNBUSDT
+  - SOLUSDT
+
+# --- Active strategy per symbol (can override per symbol) ---
+default_strategy: "combined"
+
+# --- Capital allocation ---
+capital:
+  total_usdt: 1000.0          # Total capital in USDT
+  max_allocation_pct: 0.20    # Max 20% per position
+  reserve_pct: 0.10           # Keep 10% as reserve
+
+# --- Risk management ---
+risk:
+  max_open_positions: 5
+  max_daily_loss_pct: 0.03    # Stop trading if daily loss > 3%
+  max_drawdown_pct: 0.10      # Stop trading if drawdown > 10%
+  default_stop_loss_pct: 0.02 # 2% stop-loss
+  default_take_profit_pct: 0.04 # 4% take-profit
+  trailing_stop_enabled: true
+  trailing_stop_pct: 0.015    # 1.5% trailing
+  risk_per_trade_pct: 0.01    # Risk 1% of capital per trade
+
+# --- Order settings ---
+orders:
+  order_type: "limit"         # market | limit
+  limit_slippage_pct: 0.001   # 0.1% above market for limit buys
+  retry_attempts: 3
+  retry_delay_seconds: 2
+
+# --- Candlestick intervals ---
+timeframes:
+  primary: "15m"              # Primary analysis timeframe
+  secondary: "1h"             # Trend filter timeframe
+  fast: "5m"                  # Fast signals
+
+# --- Performance monitoring ---
+monitoring:
+  update_interval_seconds: 30
+  report_interval_hours: 6
+  dashboard_enabled: true
+  dashboard_port: 8050
+
+# --- Notifications ---
+notifications:
+  telegram_enabled: false
+  discord_enabled: false
+  notify_on_trade: true
+  notify_on_daily_report: true
+  notify_on_error: true

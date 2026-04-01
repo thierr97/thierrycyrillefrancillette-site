@@ -1,0 +1,57 @@
+# ============================================================
+#  Strategy Parameters Configuration
+# ============================================================
+
+strategies:
+
+  rsi:
+    enabled: true
+    period: 14
+    overbought: 70
+    oversold: 30
+    extreme_overbought: 80
+    extreme_oversold: 20
+    timeframe: "15m"
+
+  macd:
+    enabled: true
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+    timeframe: "15m"
+
+  bollinger_bands:
+    enabled: true
+    period: 20
+    std_dev: 2.0
+    squeeze_threshold: 0.1   # Bandwidth threshold to detect squeeze
+    timeframe: "15m"
+
+  ema_crossover:
+    enabled: true
+    fast_ema: 9
+    slow_ema: 21
+    trend_ema: 50
+    timeframe: "1h"
+
+  grid:
+    enabled: false           # Enable only for sideways markets
+    grid_levels: 10
+    grid_spacing_pct: 0.005  # 0.5% between levels
+    upper_limit_pct: 0.05    # 5% above entry
+    lower_limit_pct: 0.05    # 5% below entry
+    order_size_usdt: 20.0
+
+  combined:
+    enabled: true
+    # Weights for each signal (must sum to 1.0)
+    weights:
+      rsi: 0.25
+      macd: 0.25
+      bollinger_bands: 0.25
+      ema_crossover: 0.25
+    # Minimum combined score to trigger trade
+    buy_threshold: 0.60
+    sell_threshold: 0.60
+    # Require multiple confirmations
+    min_confirmations: 2
